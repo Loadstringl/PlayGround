@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>午夜禁区 | MIDNIGHT EXCLUSION ZONE</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+
+  <section id="mainmenu" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-copy">
+      <p class="eyebrow">03:17 · EBONY GENERAL HOSPITAL</p>
+      <h1>午夜禁区</h1>
+      <h2>MIDNIGHT EXCLUSION ZONE</h2>
+      <button id="startBtn" class="primary">进入医院</button>
+      <button id="continueBtn" class="ghost">继续游戏</button>
+      <p class="warning">建议佩戴耳机 · 本游戏包含惊吓元素</p>
+    </div>
+  </section>
+
+  <section id="pause" class="screen">
+    <div class="panel"><p class="eyebrow">03:17</p><h2>暂停</h2><button id="resumeBtn" class="primary">继续</button><button id="restartBtn" class="ghost">重新开始</button></div>
+  </section>
+
+  <section id="death" class="screen"><div class="panel death"><p class="eyebrow">SIGNAL LOST</p><h2>你已被找到</h2><button id="retryBtn" class="primary">重新醒来</button></div></section>
+  <section id="ending" class="screen"><div class="panel"><p class="eyebrow">03:41 · 结局</p><h2 id="endingTitle">普通逃生</h2><p id="endingText"></p><button id="endingRestart" class="primary">再次进入</button></div></section>
+
+  <div id="hud">
+    <div id="objective"><span>当前目标</span><b>找到地下室钥匙</b></div>
+    <div id="chapter"><span>第一章</span><b>午夜来访</b></div>
+    <div id="status"><div class="meter"><i id="healthFill"></i></div><div class="meter stamina"><i id="staminaFill"></i></div></div>
+    <button id="flashlightIndicator" class="hud-pill">▣ 手电筒 <b id="batteryText">100%</b></button>
+    <div id="crosshair"></div>
+    <div id="interaction"><b>E</b><span></span></div>
+  </div>
+
+  <div id="inventory" class="overlay-panel">
+    <div class="inventory-shell">
+      <div class="inventory-head"><div><p>03:17</p><h2>物品栏</h2></div><button id="closeInventory">关闭</button></div>
+      <div class="inventory-content"><div id="items" class="items"></div><div id="itemDetail" class="item-detail"><p class="eyebrow">选择物品</p><h3></h3><p></p></div></div>
+    </div>
+  </div>
+
+  <div id="document" class="overlay-panel"><article><button id="closeDocument">×</button><p class="stamp">机密档案</p><h2 id="docTitle"></h2><div id="docText"></div></article></div>
+
+  <div id="mobileControls">
+    <div id="joystick"><i></i></div><div id="lookArea"></div>
+    <div class="mobile-actions"><button id="runTouch">奔跑</button><button id="crouchTouch">蹲下</button><button id="interactTouch">互动</button><button id="lightTouch">手电筒</button><button id="inventoryTouch">物品栏</button></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
