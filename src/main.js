@@ -94,7 +94,15 @@ function setupTouch(){const joy=$('#joystick'),stick=joy.querySelector('i');let 
  $('#runTouch').ontouchstart=()=>touch.run=true;$('#runTouch').ontouchend=()=>touch.run=false;
  let lx,ly;$('#lookArea').addEventListener('touchstart',e=>{lx=e.touches[0].clientX;ly=e.touches[0].clientY},{passive:true});$('#lookArea').addEventListener('touchmove',e=>{const t=e.touches[0];yaw-=((t.clientX-lx)*.006);pitch-=((t.clientY-ly)*.006);pitch=Math.max(-1.35,Math.min(1.35,pitch));lx=t.clientX;ly=t.clientY},{passive:true});}
 
-function startGame(){ $('#mainmenu').classList.remove('active');$('#hud').classList.add('active');started=true;if(ambience?.resume)ambience.resume();if(!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock(); }
+function startGame(){
+  $('#mainmenu').classList.remove('active');
+  $('#hud').classList.add('active');
+  started=true;
+  try{if(ambience?.resume)ambience.resume()}catch(e){}
+  try{if(!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock()}catch(e){}
+  camera.position.copy(player.pos);
+  renderer.render(scene,camera);
+}
 function loadGame(){startGame();try{const s=JSON.parse(localStorage.getItem('midnightSave'));if(s){player.pos.set(s.x,s.y,s.z);state.chapter=s.chapter||1}}catch(e){}}
 function saveGame(){localStorage.setItem('midnightSave',JSON.stringify({x:player.pos.x,y:player.pos.y,z:player.pos.z,chapter:state.chapter,truth:state.truth,hasBasementKey:state.hasBasementKey}))}
 function togglePause(force){paused=force??!paused;$('#pause').classList.toggle('active',paused);if(!paused&&document.pointerLockElement===null&&started&&!matchMedia('(pointer:coarse)').matches)renderer.domElement.requestPointerLock();}
